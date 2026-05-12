@@ -1,0 +1,64 @@
+{
+  "repo_type": "backend",
+  "default_branch": "main",
+  "allowed_change_actions": [
+    "replace_block",
+    "create_file",
+    "update_file"
+  ],
+  "allowed_write_paths": [
+    "cmd/**",
+    "internal/**",
+    "pkg/**",
+    "api/**",
+    "src/**",
+    "tests/**",
+    "main.go",
+    "go.mod",
+    "go.sum",
+    "README.md"
+  ],
+  "available_checks": [
+    {
+      "check_id": "go_test",
+      "command": "go test ./..."
+    },
+    {
+      "check_id": "repo_smoke",
+      "command": "python3 -c \"from pathlib import Path; required = [Path('README.md')]; raise SystemExit(0 if all(path.exists() for path in required) else 1)\""
+    }
+  ],
+  "template_repo": null,
+  "preview_files": [
+    "cmd/**",
+    "internal/**",
+    "pkg/**",
+    "api/**",
+    "README.md"
+  ],
+  "search_patterns": [
+    "TEAM_FLOW",
+    "Agent Flow",
+    "backend"
+  ],
+  "entrypoints": [
+    "cmd/**",
+    "internal/**",
+    "pkg/**",
+    "api/**",
+    "README.md"
+  ],
+  "owners": [
+    "Coyle2019"
+  ],
+  "required_reviewers": [
+    "Coyle2019"
+  ],
+  "depends_on_repos": [],
+  "build_commands": [
+    "go test ./..."
+  ],
+  "smoke_commands": [
+    "python3 -c \"from pathlib import Path; raise SystemExit(0 if Path('README.md').exists() else 1)\""
+  ]
+}
