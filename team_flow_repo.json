@@ -1,4 +1,5 @@
 {
+  "repo_full_name": "Coyle2019/agent-test",
   "repo_type": "backend",
   "default_branch": "main",
   "allowed_change_actions": [
@@ -34,7 +35,10 @@
     "internal/**",
     "pkg/**",
     "api/**",
-    "README.md"
+    "README.md",
+    "go.mod",
+    "go.sum",
+    "main.go"
   ],
   "search_patterns": [
     "TEAM_FLOW",
