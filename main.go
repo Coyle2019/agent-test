@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+
+	"agent-test/internal/handlers"
 )
 
 func pingHandler(w http.ResponseWriter, r *http.Request) {
@@ -13,7 +15,12 @@ func pingHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	// Health check endpoint
 	http.HandleFunc("/ping", pingHandler)
+
+	// Invitation code validation endpoint
+	http.HandleFunc("/api/invitation/validate", handlers.ValidateInvitation)
+
 	log.Println("Server starting on :8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
