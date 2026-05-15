@@ -14,9 +14,21 @@ func pingHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 }
 
+func statusHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(map[string]string{
+		"status":  "ok",
+		"service": "agent-test",
+	})
+}
+
 func main() {
 	// Health check endpoint
 	http.HandleFunc("/ping", pingHandler)
+
+	// Status endpoint
+	http.HandleFunc("/api/status", statusHandler)
 
 	// Invitation code validation endpoint
 	http.HandleFunc("/api/invitation/validate", handlers.ValidateInvitation)
