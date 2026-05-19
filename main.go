@@ -23,9 +23,18 @@ func statusHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func healthzHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
+}
+
 func main() {
 	// Health check endpoint
 	http.HandleFunc("/ping", pingHandler)
+
+	// Healthz endpoint
+	http.HandleFunc("/healthz", healthzHandler)
 
 	// Status endpoint
 	http.HandleFunc("/api/status", statusHandler)
